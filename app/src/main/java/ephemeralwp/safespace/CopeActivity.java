@@ -115,6 +115,7 @@ public class CopeActivity extends Activity {
     private void render(String textValue) { text.setText(textValue); }
 
     private void renderMainSettingsMenu() {
+	render("");	
     buttonBox.removeAllViews();
 	checkGroup = new LinearLayout(this);
 	checkGroup.setOrientation(LinearLayout.VERTICAL);
