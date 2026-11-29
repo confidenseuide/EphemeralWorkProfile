@@ -244,8 +244,8 @@ public class CopeActivity extends Activity {
         btnSetWorkAttempts.setLayoutParams(attemptsParams);
         
         btnSetWorkAttempts.setOnClickListener(v -> {    
-          render(isEn() ? "Set the maximum number of failed unlock attempts before reset for the work profile. This reset can wipe main profile too if you used the ADB command specified in the toggles." 
-				   : "Задайте максимальное количество неверных попыток разблокировки до сброса для рабочего профиля. Этот сброс может стереть и основной профиль если вы использовали ADB команду указанную в переключателях.");
+          render(isEn() ? "Set the maximum number of failed unlock attempts before reset for the work profile!" 
+				   : "Задайте максимальное количество неверных попыток разблокировки до сброса для рабочего профиля!");
           renderWorkProfileAttemptsInput();
         });
 
