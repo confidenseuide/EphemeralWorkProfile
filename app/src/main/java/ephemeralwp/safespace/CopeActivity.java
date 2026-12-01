@@ -152,6 +152,27 @@ public class CopeActivity extends Activity {
 
 	addCentered(cbCrossProfileCopyPaste);
 
+	CheckBox cbShare = new CheckBox(this);
+	cbShare.setText(isEn()
+        ? "Disallow sharing from personal to work profile"
+        : "Запретить передачу файлов из личного профиля в рабочий");
+		cbShare.setTextColor(Color.WHITE);
+		cbShare.setTextSize(15f);
+
+		Bundle shareRestrictions = dpm.getUserRestrictions(adminName);
+		boolean shareDisabled = shareRestrictions != null && shareRestrictions.getBoolean(UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE, false);
+		cbShare.setChecked(shareDisabled);
+
+		cbShare.setOnClickListener(v -> {
+			if (cbShare.isChecked()) {
+				dpm.addUserRestriction(adminName, UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE);
+			} else {
+				dpm.clearUserRestriction(adminName, UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE);
+			}
+		});
+		
+		addCentered(cbShare);
+
 	CheckBox cbCam = new CheckBox(this);
 		cbCam.setText(isEn()
         ? "Disallow camera in work profile"
